@@ -1,0 +1,27 @@
+bundle:
+  name: metadata-orchestration-demo
+
+variables:
+  catalog_name:
+    description: Unity Catalog catalog for the demo
+    default: banking_demo_metadata
+
+  warehouse_id:
+    description: SQL warehouse used to run the setup SQL scripts. Override via --var.
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    run_as:
+      user_name: ${workspace.current_user.userName}

@@ -1,0 +1,29 @@
+resources:
+  jobs:
+    setup:
+      name: "[${bundle.target}] metadata-orchestration-demo — setup"
+      description: |
+        One-time setup — populates bronze data, creates the pipeline_metadata
+        control table, and seeds 10 representative banking pipelines.
+        Run once after `databricks bundle deploy`.
+
+      tasks:
+        - task_key: generate_bronze_data
+          description: Generate synthetic banking bronze data (4 tables, ~280K rows)
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/sql/00_generate_bronze_data.sql
+            parameters:
+              catalog: ${var.catalog_name}
+
+        - task_key: setup_metadata
+          description: Create pipeline_metadata table + seed 10 pipelines + views
+          depends_on:
+            - task_key: generate_bronze_data
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/sql/01_setup_metadata.sql
+            parameters:
+              catalog: ${var.catalog_name}

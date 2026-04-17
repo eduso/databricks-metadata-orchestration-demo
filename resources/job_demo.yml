@@ -1,0 +1,26 @@
+resources:
+  jobs:
+    run_master_orchestrator:
+      name: "[${bundle.target}] metadata-orchestration-demo — master orchestrator"
+      description: |
+        Runs the master orchestrator once. It reads pipeline_metadata,
+        builds the DAG dynamically and submits a one-time run to Jobs API.
+        Open the submitted child run in the Jobs UI to see the dynamic DAG.
+
+      tasks:
+        - task_key: master
+          description: Build + submit the dynamic DAG from metadata
+          notebook_task:
+            notebook_path: ../src/notebooks/02_master_orchestrator.py
+            base_parameters:
+              mode: submit_once
+              catalog: ${var.catalog_name}
+              base_notebook_path: ${workspace.root_path}/files/src/notebooks
+              run_name: metadata_malla_demo
+          environment_key: default_py
+
+      environments:
+        - environment_key: default_py
+          spec:
+            client: "2"
+            dependencies: []

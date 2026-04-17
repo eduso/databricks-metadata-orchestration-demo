@@ -1,0 +1,21 @@
+resources:
+  schemas:
+    control_schema:
+      catalog_name: ${var.catalog_name}
+      name: control
+      comment: Metadata orchestration control plane — pipeline_metadata + views
+
+    bronze_schema:
+      catalog_name: ${var.catalog_name}
+      name: bronze
+      comment: Raw landing zone — synthetic banking data for the demo
+
+    silver_schema:
+      catalog_name: ${var.catalog_name}
+      name: silver
+      comment: Cleaned / enriched tables
+
+    gold_schema:
+      catalog_name: ${var.catalog_name}
+      name: gold
+      comment: Business-ready aggregates and reports

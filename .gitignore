@@ -1,0 +1,30 @@
+# Databricks Asset Bundles
+.databricks/
+**/*.pyc
+**/__pycache__/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local secrets
+.env
+.env.local
+*.pem
+credentials.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary
+*.tmp
+*.log
+/tmp/
+
+# Build output
+dist/
+build/
+*.egg-info/
